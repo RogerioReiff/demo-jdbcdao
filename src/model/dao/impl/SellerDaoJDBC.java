@@ -54,9 +54,7 @@ public class SellerDaoJDBC implements SellerDao {
 			st.setInt(1, id);
 			rs = st.executeQuery();
 			if(rs.next()) {
-				LocalDateTime date = LocalDateTime.parse(rs.getString("BirthDate"), DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss"));
-				return new Seller(rs.getInt("Id"), rs.getString("Name"), rs.getString("Email"), date, rs.getDouble("BaseSalary"), 
-						new Department(rs.getInt("DepartmentId"), rs.getString("DepName")));
+				return instantiateSeller(rs);
 			}
 			return null;
 		}
@@ -66,6 +64,24 @@ public class SellerDaoJDBC implements SellerDao {
 		finally {
 			DB.closeResult(rs);
 			DB.closeStatement(st);
+		}
+	}
+
+	private Seller instantiateSeller(ResultSet rs) {
+		try {
+			return new Seller(rs.getInt("Id"), rs.getString("Name"), rs.getString("Email"), 
+					LocalDateTime.parse(rs.getString("BirthDate"), DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")), rs.getDouble("BaseSalary"), instantiateDepartment(rs));
+		}
+		catch(SQLException e) {
+			throw new DbException(e.getMessage());
+		}
+	}
+
+	private Department instantiateDepartment(ResultSet rs) {
+		try {
+			return new Department(rs.getInt("DepartmentId"), rs.getString("DepName"));
+		} catch (SQLException e) {
+			throw new DbException(e.getMessage());
 		}
 	}
 
