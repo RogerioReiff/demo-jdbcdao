@@ -1,6 +1,10 @@
 package application;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+
 import model.entities.Department;
+import model.entities.Seller;
 
 public class Program {
 
@@ -8,6 +12,11 @@ public class Program {
 		
 		Department obj = new Department(1, "TI");
 		System.out.println(obj);
+		
+		Seller seller = new Seller(21, "Maria Ribeira", "maria@gmail.com", 
+				LocalDateTime.parse("22/02/1990 00:00:00", DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm:ss")), 2000.00, obj);
+		
+		System.out.println(seller);
 	}
 
 }
