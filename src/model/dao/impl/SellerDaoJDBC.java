@@ -67,22 +67,14 @@ public class SellerDaoJDBC implements SellerDao {
 		}
 	}
 
-	private Seller instantiateSeller(ResultSet rs) {
-		try {
-			return new Seller(rs.getInt("Id"), rs.getString("Name"), rs.getString("Email"), 
-					LocalDateTime.parse(rs.getString("BirthDate"), DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")), rs.getDouble("BaseSalary"), instantiateDepartment(rs));
-		}
-		catch(SQLException e) {
-			throw new DbException(e.getMessage());
-		}
+	private Seller instantiateSeller(ResultSet rs) throws SQLException {
+		return new Seller(rs.getInt("Id"), rs.getString("Name"), rs.getString("Email"), 
+					LocalDateTime.parse(rs.getString("BirthDate"), DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")), 
+					rs.getDouble("BaseSalary"), instantiateDepartment(rs));
 	}
 
-	private Department instantiateDepartment(ResultSet rs) {
-		try {
-			return new Department(rs.getInt("DepartmentId"), rs.getString("DepName"));
-		} catch (SQLException e) {
-			throw new DbException(e.getMessage());
-		}
+	private Department instantiateDepartment(ResultSet rs) throws SQLException {
+		return new Department(rs.getInt("DepartmentId"), rs.getString("DepName"));
 	}
 
 	@Override
