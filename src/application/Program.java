@@ -1,5 +1,7 @@
 package application;
 
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 import db.DB;
@@ -11,6 +13,8 @@ import model.entities.Seller;
 public class Program {
 
 	public static void main(String[] args) {
+		
+		final DateTimeFormatter ftm = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
 		SellerDao sellerDao = DaoFactory.createSellerDao();
 		
@@ -29,6 +33,11 @@ public class Program {
 		list = sellerDao.findAll();
 		
 		list.forEach(System.out::println);
+		
+		System.out.println("\n=== TESTE 4: seller insert ===");
+		Seller newSeller = new Seller(null, "Ricardo Ferro", "ricardo@gmail.com", LocalDate.parse("19/07/1981", ftm), 3090.00, dep);
+		sellerDao.insert(newSeller);
+		System.out.println("Inserted! New Id = " + newSeller.getId());
 		
 		DB.closeConnection();
 	}
