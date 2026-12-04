@@ -39,6 +39,12 @@ public class Program {
 		sellerDao.insert(newSeller);
 		System.out.println("Inserted! New Id = " + newSeller.getId());
 		
+		System.out.println("\n=== TESTE 5: seller update ===");
+		seller = sellerDao.findById(1);
+		seller.setName("Antonio Carlos");
+		sellerDao.update(seller);
+		System.out.println("Updated! New Info = " + seller);
+		
 		DB.closeConnection();
 	}
 
