@@ -3,6 +3,7 @@ package application;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
+import java.util.Scanner;
 
 import db.DB;
 import model.dao.DaoFactory;
@@ -15,6 +16,7 @@ public class Program {
 	public static void main(String[] args) {
 		
 		final DateTimeFormatter ftm = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+		Scanner sc = new Scanner(System.in);
 
 		SellerDao sellerDao = DaoFactory.createSellerDao();
 		
@@ -45,6 +47,13 @@ public class Program {
 		sellerDao.update(seller);
 		System.out.println("Updated! New Info = " + seller);
 		
+		System.out.println("\n=== TESTE 6: seller deleteById ===");
+		System.out.println("Enter Id to delete: ");
+		int id = sc.nextInt();
+		sellerDao.deleteById(id);
+		System.out.println("Deleted user!");
+		
+		sc.close();
 		DB.closeConnection();
 	}
 
